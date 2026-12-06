@@ -1,0 +1,38 @@
+#Nombre estudiante: Omar Andres Benavides Garzon
+#Materia: Fundamentos de Programacion
+#Universidad: Unad
+#Programa Academico: Ingenieria Electronica
+#Codigo de la materia: 213022_922
+
+
+Matriz_Sesiones = [["usuario 1",80,220],
+                   ["usuario 2",210,12],
+                   ["usuario 3",45,5],
+                   ["usuario 4",120,6],
+                   ["usuario 5",30,15],
+                   ["usuario 6",150,8] 
+                   ]
+
+def clasificar_compromiso(duracion,clics):
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+def generar_informe (sesiones):
+    print( "-"*70)
+    print("     INFORME DE COMPROMISO DE LOS CLIENTES")
+    print( "-"*70)
+    for fila in sesiones:
+        Id_del_cliente = fila [0]  
+        duracion_sesion = fila[1]
+        clics_sesion = fila [2] 
+
+        clasificacion = clasificar_compromiso(duracion_sesion, clics_sesion)
+        print(f"Id del Cliente: {Id_del_cliente} - Clasificacion final del Compromiso: {clasificacion}") 
+
+    print("-"*70)
+
+generar_informe(Matriz_Sesiones)
